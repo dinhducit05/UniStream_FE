@@ -91,7 +91,8 @@
                                                     <label for="live_thumbnail"
                                                         class="text-white bg-[#222222] py-2 px-5 font-semibold rounded-xl hover:opacity-75 w-32 text-center cursor-pointer transition-all duration-200 text-lg">Chọn
                                                         ảnh</label>
-                                                    <input type="file" id="live_thumbnail" class="hidden">
+                                                    <input type="file" @change="handleThumbnail" id="live_thumbnail" class="hidden">
+                                                    <!-- v-on:change="handleThumbnail()" -->
                                                 </div>
                                                 <div class="flex flex-col gap-4">
                                                     <div class="flex flex-col gap-2">
@@ -99,6 +100,7 @@
                                                             class="text-xl font-medium text-white cursor-pointer">Tiêu
                                                             đề</label>
                                                         <input
+                                                            v-model="live_title"
                                                             class="px-5 py-4 bg-[#222222] rounded-xl transition-all duration-200 outline outline-2 outline-transparent focus:outline-white"
                                                             type="text" id="modal_live_title"
                                                             placeholder="Điền tiêu đề...">
@@ -109,6 +111,7 @@
                                                             thời
                                                             gian</label>
                                                         <input
+                                                            v-model="live_start_time"
                                                             class="px-5 py-4 bg-[#222222] rounded-xl transition-all duration-200 outline outline-2 outline-transparent focus:outline-transparent"
                                                             type="datetime-local" id="modal_live_date">
                                                     </div>
@@ -116,6 +119,7 @@
                                                         <label for="modal_live"
                                                             class="px-5 py-2 text-lg font-semibold text-center text-white transition-all duration-200 bg-red-500 cursor-pointer rounded-xl hover:opacity-75 min-w-24">Hủy</label>
                                                         <label for="modal_live"
+                                                            v-on:click="registerLive()"
                                                             class="text-white bg-[#222222] py-2 px-5 font-semibold rounded-xl hover:opacity-75 min-w-24 text-center cursor-pointer transition-all duration-200 text-lg">Xác
                                                             nhận</label>
                                                     </div>
@@ -151,20 +155,20 @@
                                                         GOOGLE_CLIENT_ID</label>
                                                     <textarea id="modal_info_google_client_id"
                                                         class="px-5 py-4 bg-[#222222] rounded-xl transition-all duration-200 outline outline-2 outline-transparent focus:outline-white min-h-24 max-h-24 scrollbar-none resize-none"
-                                                        placeholder="Điền thông tin..."></textarea>
+                                                        placeholder="Điền thông tin..." v-model="google_client_id"></textarea>
                                                 </div>
                                                 <div class="flex flex-col gap-3">
                                                     <label for="modal_info_google_client_secret"
                                                         class="text-lg font-medium text-white cursor-pointer">Nhập
-                                                        GOOGLE_CLIENT_ID</label>
+                                                        GOOGLE_CLIENT_SECRET</label>
                                                     <textarea id="modal_info_google_client_secret"
                                                         class="px-5 py-4 bg-[#222222] rounded-xl transition-all duration-200 outline outline-2 outline-transparent focus:outline-white min-h-24 max-h-24 scrollbar-none resize-none"
-                                                        placeholder="Điền thông tin..."></textarea>
+                                                        placeholder="Điền thông tin..." v-model="google_secret_key"></textarea>
                                                 </div>
                                                 <div class="flex justify-end w-full gap-4">
                                                     <label for="modal_info"
                                                         class="px-5 py-2 text-lg font-semibold text-center text-white transition-all duration-200 bg-red-500 cursor-pointer rounded-xl hover:opacity-75 min-w-24">Hủy</label>
-                                                    <label for="modal_info"
+                                                    <label v-on:click="saveKey()" for="modal_info"
                                                         class="text-white bg-[#222222] py-2 px-5 font-semibold rounded-xl hover:opacity-75 min-w-24 text-center cursor-pointer transition-all duration-200 text-lg">Xác
                                                         nhận</label>
                                                 </div>
@@ -214,7 +218,12 @@
                 access_token: localStorage.getItem('access_token'),
                 name: '',
                 avatar: '',
-                notifications: []
+                notifications: [],
+                google_client_id: '',
+                google_secret_key: '',
+                live_thumbnail: '',
+                live_title: '',
+                live_start_time: ''
             }
         },
         created() {
@@ -349,6 +358,47 @@
                     this.notifications = notify.data.data;
                 } catch (err) {
                     console.log('Logout error:', err);
+                }
+            },
+
+            /** Function send key to server. */
+            async saveKey() {
+                try {
+                    const token = localStorage.getItem('access_token');
+                    let googleKey = new FormData();
+                    googleKey.append('google_client_id', this.google_client_id);
+                    googleKey.append('google_client_secret', this.google_secret_key);
+                    await axios.post('/api/save-key', googleKey, {
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Accept': 'application/json'
+                        }
+                    });
+                } catch (err) {
+                    console.error('Send key error:', err);
+                }
+            },
+
+            // Select image register live.
+            handleThumbnail(event) {
+                this.live_thumbnail = event.target.files[0];
+            },
+
+            async registerLive() {
+                try {
+                    const token = localStorage.getItem('access_token');
+                    let live = new FormData();
+                    live.append('thumbnail', this.live_thumbnail);
+                    live.append('title', this.live_title);
+                    live.append('start_time', this.live_start_time);
+                    await axios.post('/api/register-live', live, {
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Accept': 'application/json'
+                        }
+                    });
+                } catch (err) {
+                    console.error('Register live error:', err);
                 }
             }
         },
