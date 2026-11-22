@@ -10,7 +10,7 @@
                 <div class="w-full bg-[#262626] flex flex-col items-center p-6">
                     <div class="flex flex-col gap-4 cursor-pointer group">
                         <div class="relative overflow-hidden rounded-xl">
-                            <img src="/public/assets/W-01/login3.jpg" alt="live"
+                            <img :src="myLive._thumbnail" :alt="myLive.title"
                                 class="h-[500px] aspect-video object-cover group-hover:blur-sm transition-all duration-300 group-hover:brightness-75 group-hover:scale-105">
                             <div
                                 class="absolute inset-0 flex items-center justify-center text-6xl text-white transition-all duration-300 opacity-0 group-hover:opacity-100">
@@ -22,14 +22,14 @@
                         <div
                             class="flex items-center justify-between transition-all duration-300 w-96 group-hover:opacity-75">
                             <div class="flex items-center gap-2">
-                                <img src="/public/assets/W-02/avatar.jpg" alt="avatar" class="h-12 rounded-full">
+                                <img :src="myLive.avatar" alt="{{ myLive.name }}" class="h-12 rounded-full">
                                 <div class="text-white">
-                                    <h1 class="text-lg font-medium">Hiếu Phạm</h1>
-                                    <p class="text-[#d1d5db]">Vẽ với tui</p>
+                                    <h1 class="text-lg font-medium">{{ myLive.name }}</h1>
+                                    <p class="text-[#d1d5db]">{{ myLive.title }}</p>
                                 </div>
                             </div>
-                            <div class="flex items-center gap-3 text-white">
-                                <p>1:00:00</p>
+                            <div class="flex items-center gap-4 text-white">
+                                <p>{{ myLive.time_start }}</p>
                                 <p class="px-3 py-1 uppercase bg-red-500 animate-bounce">Live</p>
                             </div>
                         </div>
@@ -42,240 +42,21 @@
             <div class="flex flex-col gap-2">
                 <h1 class="text-xl font-medium text-white">Phiên live khác</h1>
                 <ul class="grid grid-cols-4 gap-6">
-                    <li class="flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:brightness-75">
-                        <img src="/public/assets/W-03/list-stream-thumbnail.png" alt="live"
+
+                    <li v-for="live in listLive"
+                        class="flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:brightness-75">
+                        <img :src="live._thumbnail" :alt="live.title"
                             class="object-cover w-full aspect-video">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
-                                <img src="/public/assets/W-02/avatar.jpg" alt="avatar" class="rounded-full h-9">
+                                <img :src="live.avatar" :alt="live.name" class="rounded-full h-9">
                                 <div class="text-white">
-                                    <h1 class="text-base font-medium">Hiếu Phạm</h1>
-                                    <p class="text-[#d1d5db] text-sm">Vẽ với tui</p>
+                                    <h1 class="text-base font-medium">{{ live.name }}</h1>
+                                    <p class="text-[#d1d5db] text-sm">{{ live.title }}</p>
                                 </div>
                             </div>
                             <div class="flex items-center gap-3 text-white">
-                                <p class="text-base">1:00:00</p>
-                                <p class="px-2 uppercase bg-red-500">Live</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:brightness-75">
-                        <img src="/public/assets/W-03/list-stream-thumbnail.png" alt="live"
-                            class="object-cover w-full aspect-video">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <img src="/public/assets/W-02/avatar.jpg" alt="avatar" class="rounded-full h-9">
-                                <div class="text-white">
-                                    <h1 class="text-base font-medium">Hiếu Phạm</h1>
-                                    <p class="text-[#d1d5db] text-sm">Vẽ với tui</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3 text-white">
-                                <p class="text-base">1:00:00</p>
-                                <p class="px-2 uppercase bg-red-500">Live</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:brightness-75">
-                        <img src="/public/assets/W-03/list-stream-thumbnail.png" alt="live"
-                            class="object-cover w-full aspect-video">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <img src="/public/assets/W-02/avatar.jpg" alt="avatar" class="rounded-full h-9">
-                                <div class="text-white">
-                                    <h1 class="text-base font-medium">Hiếu Phạm</h1>
-                                    <p class="text-[#d1d5db] text-sm">Vẽ với tui</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3 text-white">
-                                <p class="text-base">1:00:00</p>
-                                <p class="px-2 uppercase bg-red-500">Live</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:brightness-75">
-                        <img src="/public/assets/W-03/list-stream-thumbnail.png" alt="live"
-                            class="object-cover w-full aspect-video">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <img src="/public/assets/W-02/avatar.jpg" alt="avatar" class="rounded-full h-9">
-                                <div class="text-white">
-                                    <h1 class="text-base font-medium">Hiếu Phạm</h1>
-                                    <p class="text-[#d1d5db] text-sm">Vẽ với tui</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3 text-white">
-                                <p class="text-base">1:00:00</p>
-                                <p class="px-2 uppercase bg-red-500">Live</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:brightness-75">
-                        <img src="/public/assets/W-03/list-stream-thumbnail.png" alt="live"
-                            class="object-cover w-full aspect-video">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <img src="/public/assets/W-02/avatar.jpg" alt="avatar" class="rounded-full h-9">
-                                <div class="text-white">
-                                    <h1 class="text-base font-medium">Hiếu Phạm</h1>
-                                    <p class="text-[#d1d5db] text-sm">Vẽ với tui</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3 text-white">
-                                <p class="text-base">1:00:00</p>
-                                <p class="px-2 uppercase bg-red-500">Live</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:brightness-75">
-                        <img src="/public/assets/W-03/list-stream-thumbnail.png" alt="live"
-                            class="object-cover w-full aspect-video">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <img src="/public/assets/W-02/avatar.jpg" alt="avatar" class="rounded-full h-9">
-                                <div class="text-white">
-                                    <h1 class="text-base font-medium">Hiếu Phạm</h1>
-                                    <p class="text-[#d1d5db] text-sm">Vẽ với tui</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3 text-white">
-                                <p class="text-base">1:00:00</p>
-                                <p class="px-2 uppercase bg-red-500">Live</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:brightness-75">
-                        <img src="/public/assets/W-03/list-stream-thumbnail.png" alt="live"
-                            class="object-cover w-full aspect-video">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <img src="/public/assets/W-02/avatar.jpg" alt="avatar" class="rounded-full h-9">
-                                <div class="text-white">
-                                    <h1 class="text-base font-medium">Hiếu Phạm</h1>
-                                    <p class="text-[#d1d5db] text-sm">Vẽ với tui</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3 text-white">
-                                <p class="text-base">1:00:00</p>
-                                <p class="px-2 uppercase bg-red-500">Live</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:brightness-75">
-                        <img src="/public/assets/W-03/list-stream-thumbnail.png" alt="live"
-                            class="object-cover w-full aspect-video">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <img src="/public/assets/W-02/avatar.jpg" alt="avatar" class="rounded-full h-9">
-                                <div class="text-white">
-                                    <h1 class="text-base font-medium">Hiếu Phạm</h1>
-                                    <p class="text-[#d1d5db] text-sm">Vẽ với tui</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3 text-white">
-                                <p class="text-base">1:00:00</p>
-                                <p class="px-2 uppercase bg-red-500">Live</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:brightness-75">
-                        <img src="/public/assets/W-03/list-stream-thumbnail.png" alt="live"
-                            class="object-cover w-full aspect-video">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <img src="/public/assets/W-02/avatar.jpg" alt="avatar" class="rounded-full h-9">
-                                <div class="text-white">
-                                    <h1 class="text-base font-medium">Hiếu Phạm</h1>
-                                    <p class="text-[#d1d5db] text-sm">Vẽ với tui</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3 text-white">
-                                <p class="text-base">1:00:00</p>
-                                <p class="px-2 uppercase bg-red-500">Live</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:brightness-75">
-                        <img src="/public/assets/W-03/list-stream-thumbnail.png" alt="live"
-                            class="object-cover w-full aspect-video">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <img src="/public/assets/W-02/avatar.jpg" alt="avatar" class="rounded-full h-9">
-                                <div class="text-white">
-                                    <h1 class="text-base font-medium">Hiếu Phạm</h1>
-                                    <p class="text-[#d1d5db] text-sm">Vẽ với tui</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3 text-white">
-                                <p class="text-base">1:00:00</p>
-                                <p class="px-2 uppercase bg-red-500">Live</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:brightness-75">
-                        <img src="/public/assets/W-03/list-stream-thumbnail.png" alt="live"
-                            class="object-cover w-full aspect-video">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <img src="/public/assets/W-02/avatar.jpg" alt="avatar" class="rounded-full h-9">
-                                <div class="text-white">
-                                    <h1 class="text-base font-medium">Hiếu Phạm</h1>
-                                    <p class="text-[#d1d5db] text-sm">Vẽ với tui</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3 text-white">
-                                <p class="text-base">1:00:00</p>
-                                <p class="px-2 uppercase bg-red-500">Live</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:brightness-75">
-                        <img src="/public/assets/W-03/list-stream-thumbnail.png" alt="live"
-                            class="object-cover w-full aspect-video">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <img src="/public/assets/W-02/avatar.jpg" alt="avatar" class="rounded-full h-9">
-                                <div class="text-white">
-                                    <h1 class="text-base font-medium">Hiếu Phạm</h1>
-                                    <p class="text-[#d1d5db] text-sm">Vẽ với tui</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3 text-white">
-                                <p class="text-base">1:00:00</p>
-                                <p class="px-2 uppercase bg-red-500">Live</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:brightness-75">
-                        <img src="/public/assets/W-03/list-stream-thumbnail.png" alt="live"
-                            class="object-cover w-full aspect-video">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <img src="/public/assets/W-02/avatar.jpg" alt="avatar" class="rounded-full h-9">
-                                <div class="text-white">
-                                    <h1 class="text-base font-medium">Hiếu Phạm</h1>
-                                    <p class="text-[#d1d5db] text-sm">Vẽ với tui</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3 text-white">
-                                <p class="text-base">1:00:00</p>
-                                <p class="px-2 uppercase bg-red-500">Live</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:brightness-75">
-                        <img src="/public/assets/W-03/list-stream-thumbnail.png" alt="live"
-                            class="object-cover w-full aspect-video">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <img src="/public/assets/W-02/avatar.jpg" alt="avatar" class="rounded-full h-9">
-                                <div class="text-white">
-                                    <h1 class="text-base font-medium">Hiếu Phạm</h1>
-                                    <p class="text-[#d1d5db] text-sm">Vẽ với tui</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3 text-white">
-                                <p class="text-base">1:00:00</p>
+                                <p class="text-base">{{ live.time_start }}</p>
                                 <p class="px-2 uppercase bg-red-500">Live</p>
                             </div>
                         </div>
@@ -290,7 +71,7 @@
 
 <script>
     //import Vue from 'vue'
-    //import axios from 'axios'
+    import axios from 'axios'
     import HeaderComponent from '../components/HeaderComponent.vue'
     // import component2 from 'component2'
 
@@ -305,7 +86,9 @@
              ******************************* Initialize global variables ***********************************************
              **********************************************************************************************************/
             return {
-                msg: 'Hello world!'
+                msg: 'Hello world!',
+                myLive: null,
+                listLive: []
             }
         },
         created() {
@@ -313,6 +96,7 @@
              *********************** Initialize data when this component is used. **************************************
              **********************************************************************************************************/
             console.log('Init created component and call to function get data from api server.');
+            this.getLive();
         },
         mounted() {
             /***********************************************************************************************************
@@ -367,6 +151,24 @@
                     const callAPI = await axios.get('/apiendpoint', {
                         /************ Attach param for request here ***************/
                     });
+                    console.log(callAPI.data);
+                } catch (err) {
+                    console.log(err);
+                }
+            },
+
+            async getLive() {
+                try {
+                    const token = localStorage.getItem('access_token');
+                    const callAPI = await axios.get('/api/index', {
+                        /************ Attach param for request here ***************/
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Accept': 'application/json'
+                        }
+                    });
+                    this.myLive = callAPI.data.data.my_live;
+                    this.listLive = callAPI.data.data.list_live;
                     console.log(callAPI.data);
                 } catch (err) {
                     console.log(err);

@@ -17,7 +17,7 @@ const messaging = firebase.messaging();
 
 // Xử lý thông báo khi app ở chế độ background
 messaging.onBackgroundMessage((payload) => {
-  alert(payload.notification.title);
+  console.log('FCM background:', payload);
   const notificationTitle = payload.notification.title;
   const notificationOptions = {
     body: payload.notification.body,
