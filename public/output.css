@@ -1530,3 +1530,23 @@ video {
     font-size: 14px;
     color: #d1d5db;
 }
+
+.live-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2; /* Tối đa 2 dòng */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.5;
+    min-height: 3em; /* Giữ các thẻ cùng chiều cao */
+}
+
+.txt-bold {
+  font-weight: bold;
+  color: green;
+}
+
+.txt-bold:hover {
+  cursor: pointer;
+  color: blue;
+}

@@ -7,7 +7,7 @@
             <!-- Start phiên live của tôi -->
             <div class="flex flex-col gap-2">
                 <h1 class="text-xl font-medium text-white">Phiên live của tôi</h1>
-                <div class="w-full bg-[#262626] flex flex-col items-center p-6">
+                <div v-on:click="goToDetail(myLive.id)" class="w-full bg-[#262626] flex flex-col items-center p-6">
                     <div class="flex flex-col gap-4 cursor-pointer group">
                         <div class="relative overflow-hidden rounded-xl">
                             <img :src="myLive._thumbnail" :alt="myLive.title"
@@ -22,10 +22,10 @@
                         <div
                             class="flex items-center justify-between transition-all duration-300 w-96 group-hover:opacity-75">
                             <div class="flex items-center gap-2">
-                                <img :src="myLive.avatar" alt="{{ myLive.name }}" class="h-12 rounded-full">
+                                <img :src="myLive.avatar" :alt="myLive.name" class="h-12 rounded-full">
                                 <div class="text-white">
                                     <h1 class="text-lg font-medium">{{ myLive.name }}</h1>
-                                    <p class="text-[#d1d5db]">{{ myLive.title }}</p>
+                                    <p class="text-[#d1d5db] live-title">{{ myLive.title }}</p>
                                 </div>
                             </div>
                             <div class="flex items-center gap-4 text-white">
@@ -43,7 +43,7 @@
                 <h1 class="text-xl font-medium text-white">Phiên live khác</h1>
                 <ul class="grid grid-cols-4 gap-6">
 
-                    <li v-for="live in listLive"
+                    <li v-for="live in listLive" v-on:click="goToDetail(live.id)"
                         class="flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:brightness-75">
                         <img :src="live._thumbnail" :alt="live.title"
                             class="object-cover w-full aspect-video">
@@ -52,7 +52,7 @@
                                 <img :src="live.avatar" :alt="live.name" class="rounded-full h-9">
                                 <div class="text-white">
                                     <h1 class="text-base font-medium">{{ live.name }}</h1>
-                                    <p class="text-[#d1d5db] text-sm">{{ live.title }}</p>
+                                    <p class="text-[#d1d5db] live-title text-sm">{{ live.title }}</p>
                                 </div>
                             </div>
                             <div class="flex items-center gap-3 text-white">
@@ -97,6 +97,7 @@
              **********************************************************************************************************/
             console.log('Init created component and call to function get data from api server.');
             this.getLive();
+            this.getLiveCode();
         },
         mounted() {
             /***********************************************************************************************************
@@ -126,6 +127,11 @@
              */
             defaultFunction() {
                 this.msg = "Replace message here!";
+            },
+
+            /** Goto detail page */
+            goToDetail(id) {
+                window.location.href = 'detail?id=' + btoa(id);
             },
 
             /**
@@ -174,6 +180,37 @@
                     console.log(err);
                 }
             },
+
+            // Method get code from URI.
+            getLiveCode() {
+                const liveCode = new URLSearchParams(location.search).get("code") ?? null;
+                if (liveCode != null) {
+                    // Call to server save Google token live.
+                    this.saveToken(liveCode);
+                }
+            },
+
+            /** Call to server render token and save to DB. */
+            async saveToken(code) {
+                try {
+                    const token = localStorage.getItem('access_token');
+                    const callAPI = await axios.get('/api/render-token', {
+                        /************ Attach param for request here ***************/
+                        headers: {
+                            'Authorization' : `Bearer ${token}`
+                        },
+                        params: {
+                            'code': code
+                        }
+                    });
+                    if (callAPI.data.code == 200) {
+                        alert("Create new token success!");
+                        window.location.href = '/index';
+                    }
+                } catch (err) {
+                    console.log(err);
+                }
+            }
         },
     }
 </script>

@@ -9,203 +9,27 @@
             <p class="p-5 text-xl font-medium text-center text-white">Khám phá thêm</p>
             <ul id="list-stream-video"
                 class="pl-3 pr-2 mr-1 flex flex-col gap-3 scrollbar-thumb-[#3e3e3e] scrollbar-track-transparent scrollbar overflow-y-scroll h-[90%]">
-                <li class="flex flex-col cursor-pointer">
-                    <img src="/public/assets/W-03/list-stream-thumbnail.png"
-                        class="flex object-cover overflow-hidden transition-all duration-200 opacity-100 rounded-xl hover:opacity-60 aspect-video"
-                        alt="">
-                    <div class="flex mt-4 h-[15%] items-center">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-10" alt="">
-                        <div class="flex flex-col justify-center flex-grow ml-2 text-white">
-                            <div class="flex items-center justify-between w-full text-base font-medium">
-                                <p>feyd153</p>
-                                <div class="flex items-center gap-1 space-x-1">
-                                    <p class="text-sm">0:37:29</p>
-                                    <div class="flex px-2 bg-red-500">
-                                        <p>LIVE</p>
-                                    </div>
-                                </div>
+                <li v-for="live in listLive" :key="live.id"
+                    @click="goToDetail(live.id)"
+                    class="flex flex-col cursor-pointer hover:brightness-75">
+
+                    <img :src="live._thumbnail" :alt="live.title"
+                        class="object-cover w-full aspect-video">
+
+                    <div class="live-card-info">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <img :src="live.avatar" :alt="live.name" class="rounded-full h-9 w-9">
+                            <div class="text-white min-w-0">
+                                <h1 class="text-base font-medium">{{ live.name }}</h1>
+                                <p class="text-[#d1d5db] text-sm">
+                                    {{ shortLiveTitle(live.title) }}
+                                </p>
                             </div>
-                            <p class="mt-1 text-sm">Vẽ cùng tuiii</p>
                         </div>
-                    </div>
-                </li>
-                <li class="flex flex-col cursor-pointer">
-                    <img src="/public/assets/W-03/list-stream-thumbnail.png"
-                        class="flex object-cover overflow-hidden transition-all duration-200 opacity-100 rounded-xl hover:opacity-60 aspect-video"
-                        alt="">
-                    <div class="flex mt-4 h-[15%] items-center">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-10" alt="">
-                        <div class="flex flex-col justify-center flex-grow ml-2 text-white">
-                            <div class="flex items-center justify-between w-full text-base font-medium">
-                                <p>feyd153</p>
-                                <div class="flex items-center gap-1 space-x-1">
-                                    <p class="text-sm">0:37:29</p>
-                                    <div class="flex px-2 bg-red-500">
-                                        <p>LIVE</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="mt-1 text-sm">Vẽ cùng tuiii</p>
-                        </div>
-                    </div>
-                </li>
-                <li class="flex flex-col cursor-pointer">
-                    <img src="/public/assets/W-03/list-stream-thumbnail.png"
-                        class="flex object-cover overflow-hidden transition-all duration-200 opacity-100 rounded-xl hover:opacity-60 aspect-video"
-                        alt="">
-                    <div class="flex mt-4 h-[15%] items-center">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-10" alt="">
-                        <div class="flex flex-col justify-center flex-grow ml-2 text-white">
-                            <div class="flex items-center justify-between w-full text-base font-medium">
-                                <p>feyd153</p>
-                                <div class="flex items-center gap-1 space-x-1">
-                                    <p class="text-sm">0:37:29</p>
-                                    <div class="flex px-2 bg-red-500">
-                                        <p>LIVE</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="mt-1 text-sm">Vẽ cùng tuiii</p>
-                        </div>
-                    </div>
-                </li>
-                <li class="flex flex-col cursor-pointer">
-                    <img src="/public/assets/W-03/list-stream-thumbnail.png"
-                        class="flex object-cover overflow-hidden transition-all duration-200 opacity-100 rounded-xl hover:opacity-60 aspect-video"
-                        alt="">
-                    <div class="flex mt-4 h-[15%] items-center">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-10" alt="">
-                        <div class="flex flex-col justify-center flex-grow ml-2 text-white">
-                            <div class="flex items-center justify-between w-full text-base font-medium">
-                                <p>feyd153</p>
-                                <div class="flex items-center gap-1 space-x-1">
-                                    <p class="text-sm">0:37:29</p>
-                                    <div class="flex px-2 bg-red-500">
-                                        <p>LIVE</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="mt-1 text-sm">Vẽ cùng tuiii</p>
-                        </div>
-                    </div>
-                </li>
-                <li class="flex flex-col cursor-pointer">
-                    <img src="/public/assets/W-03/list-stream-thumbnail.png"
-                        class="flex object-cover overflow-hidden transition-all duration-200 opacity-100 rounded-xl hover:opacity-60 aspect-video"
-                        alt="">
-                    <div class="flex mt-4 h-[15%] items-center">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-10" alt="">
-                        <div class="flex flex-col justify-center flex-grow ml-2 text-white">
-                            <div class="flex items-center justify-between w-full text-base font-medium">
-                                <p>feyd153</p>
-                                <div class="flex items-center gap-1 space-x-1">
-                                    <p class="text-sm">0:37:29</p>
-                                    <div class="flex px-2 bg-red-500">
-                                        <p>LIVE</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="mt-1 text-sm">Vẽ cùng tuiii</p>
-                        </div>
-                    </div>
-                </li>
-                <li class="flex flex-col cursor-pointer">
-                    <img src="/public/assets/W-03/list-stream-thumbnail.png"
-                        class="flex object-cover overflow-hidden transition-all duration-200 opacity-100 rounded-xl hover:opacity-60 aspect-video"
-                        alt="">
-                    <div class="flex mt-4 h-[15%] items-center">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-10" alt="">
-                        <div class="flex flex-col justify-center flex-grow ml-2 text-white">
-                            <div class="flex items-center justify-between w-full text-base font-medium">
-                                <p>feyd153</p>
-                                <div class="flex items-center gap-1 space-x-1">
-                                    <p class="text-sm">0:37:29</p>
-                                    <div class="flex px-2 bg-red-500">
-                                        <p>LIVE</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="mt-1 text-sm">Vẽ cùng tuiii</p>
-                        </div>
-                    </div>
-                </li>
-                <li class="flex flex-col cursor-pointer">
-                    <img src="/public/assets/W-03/list-stream-thumbnail.png"
-                        class="flex object-cover overflow-hidden transition-all duration-200 opacity-100 rounded-xl hover:opacity-60 aspect-video"
-                        alt="">
-                    <div class="flex mt-4 h-[15%] items-center">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-10" alt="">
-                        <div class="flex flex-col justify-center flex-grow ml-2 text-white">
-                            <div class="flex items-center justify-between w-full text-base font-medium">
-                                <p>feyd153</p>
-                                <div class="flex items-center gap-1 space-x-1">
-                                    <p class="text-sm">0:37:29</p>
-                                    <div class="flex px-2 bg-red-500">
-                                        <p>LIVE</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="mt-1 text-sm">Vẽ cùng tuiii</p>
-                        </div>
-                    </div>
-                </li>
-                <li class="flex flex-col cursor-pointer">
-                    <img src="/public/assets/W-03/list-stream-thumbnail.png"
-                        class="flex object-cover overflow-hidden transition-all duration-200 opacity-100 rounded-xl hover:opacity-60 aspect-video"
-                        alt="">
-                    <div class="flex mt-4 h-[15%] items-center">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-10" alt="">
-                        <div class="flex flex-col justify-center flex-grow ml-2 text-white">
-                            <div class="flex items-center justify-between w-full text-base font-medium">
-                                <p>feyd153</p>
-                                <div class="flex items-center gap-1 space-x-1">
-                                    <p class="text-sm">0:37:29</p>
-                                    <div class="flex px-2 bg-red-500">
-                                        <p>LIVE</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="mt-1 text-sm">Vẽ cùng tuiii</p>
-                        </div>
-                    </div>
-                </li>
-                <li class="flex flex-col cursor-pointer">
-                    <img src="/public/assets/W-03/list-stream-thumbnail.png"
-                        class="flex object-cover overflow-hidden transition-all duration-200 opacity-100 rounded-xl hover:opacity-60 aspect-video"
-                        alt="">
-                    <div class="flex mt-4 h-[15%] items-center">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-10" alt="">
-                        <div class="flex flex-col justify-center flex-grow ml-2 text-white">
-                            <div class="flex items-center justify-between w-full text-base font-medium">
-                                <p>feyd153</p>
-                                <div class="flex items-center gap-1 space-x-1">
-                                    <p class="text-sm">0:37:29</p>
-                                    <div class="flex px-2 bg-red-500">
-                                        <p>LIVE</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="mt-1 text-sm">Vẽ cùng tuiii</p>
-                        </div>
-                    </div>
-                </li>
-                <li class="flex flex-col cursor-pointer">
-                    <img src="/public/assets/W-03/list-stream-thumbnail.png"
-                        class="flex object-cover overflow-hidden transition-all duration-200 opacity-100 rounded-xl hover:opacity-60 aspect-video"
-                        alt="">
-                    <div class="flex mt-4 h-[15%] items-center">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-10" alt="">
-                        <div class="flex flex-col justify-center flex-grow ml-2 text-white">
-                            <div class="flex items-center justify-between w-full text-base font-medium">
-                                <p>feyd153</p>
-                                <div class="flex items-center gap-1 space-x-1">
-                                    <p class="text-sm">0:37:29</p>
-                                    <div class="flex px-2 bg-red-500">
-                                        <p>LIVE</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="mt-1 text-sm">Vẽ cùng tuiii</p>
+
+                        <div class="flex items-center gap-3 text-white shrink-0">
+                            <p class="text-base">{{ live.time_start }}</p>
+                            <p class="px-2 uppercase bg-red-500">Live</p>
                         </div>
                     </div>
                 </li>
@@ -217,29 +41,29 @@
         <div class="flex flex-col flex-grow mt-16 bg-black">
             <div class="flex flex-row justify-between flex-grow h-[10%] mx-6 items-center content-center">
                 <div id="author-infor" class="flex items-center gap-4">
-                    <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-12" alt="">
+                    <img  v-if="live" :src="live.avatar" class="rounded-full size-12" alt="" :title="live?.streamer || ''">
                     <div class="flex flex-col justify-center flex-grow text-white">
                         <div id="author-name" class="flex items-center justify-between w-full text-base font-medium">
-                            <p>feyd153</p>
+                            <p>{{live.streamer}}</p>
                         </div>
-                        <p id="stream-caption" class="mt-1 text-sm">Vẽ cùng tuiii</p>
+                        <p id="stream-caption" class="mt-1 text-sm text-[#d1d5db] live-title">{{shortLiveTitle(live.title)}}</p>
                     </div>
                     <!-- Start chưa follow -->
-                    <button id="follow-btn"
+                    <button v-if="live.follow == 0" id="follow-btn"
                         class="h-10 px-5 text-white transition-all duration-200 bg-red-700 rounded-md hover:opacity-75">
                         <i class="fa-solid fa-plus"></i> Follow
                     </button>
                     <!-- End chưa follow -->
 
                     <!-- Start đã follow -->
-                    <!-- <div class="content-center px-2 ml-2 text-2xl text-green-500">
+                    <div v-if="live.follow == 1" class="content-center px-2 ml-2 text-2xl text-green-500">
                         <i class="fa-regular fa-circle-check"></i>
-                    </div> -->
-                    <!-- End chưa follow -->
+                    </div>
+                    <!-- End da follow -->
                 </div>
 
                 <div id="stream-time" class="fixed text-lg text-white right-[50%]">
-                    <i class="fa-regular fa-clock"></i> 1:32:54
+                    <i class="fa-regular fa-clock"></i> {{live.time_start}}
                 </div>
 
                 <div class="flex gap-5 text-2xl text-white">
@@ -305,19 +129,19 @@
                                         <label for="modal-stream-infor"
                                             class="ml-2 text-xl font-medium text-white">watch_url</label>
                                         <p class="text-base px-5 py-4 bg-[#222222] rounded-xl text-gray-300" type="text"
-                                            id="modal-stream-infor">watch_url</p>
+                                            id="modal-stream-infor">{{ live.watch_url }}</p>
                                     </div>
                                     <div class="flex flex-col gap-2">
                                         <label for="modal-stream-infor"
                                             class="ml-2 text-xl font-medium text-white">stream_url</label>
                                         <p class="text-base px-5 py-4 bg-[#222222] rounded-xl text-gray-300" type="text"
-                                            id="modal-stream-infor">stream_url</p>
+                                            id="modal-stream-infor">{{ live.stream_url }}</p>
                                     </div>
                                     <div class="flex flex-col gap-2">
                                         <label for="modal-stream-infor"
                                             class="ml-2 text-xl font-medium text-white">stream_key</label>
                                         <p class="text-base px-5 py-4 bg-[#222222] rounded-xl text-gray-300" type="text"
-                                            id="modal-stream-infor">stream_key</p>
+                                            id="modal-stream-infor">{{ live.stream_key }}</p>
                                     </div>
                                 </div>
                                 <!-- End phiên live của tôi -->
@@ -340,7 +164,7 @@
             </div>
 
             <iframe id="stream-frame" class="h-[90%] mb-5 mx-1 rounded-sm"
-                src="https://www.youtube.com/watch?v=gxW-eskb1Eo"></iframe>
+                :src="live.watch_url" :onerror></iframe>
         </div>
         <!-- End streaming frame -->
 
@@ -352,7 +176,7 @@
 
 <script>
     //import Vue from 'vue'
-    //import axios from 'axios'
+    import axios from 'axios'
     import HeaderComponent from '../components/HeaderComponent.vue'
     import ChatBoxComponent from '../components/ChatBoxComponent.vue'
 
@@ -367,7 +191,9 @@
              ******************************* Initialize global variables ***********************************************
              **********************************************************************************************************/
             return {
-                msg: 'Hello world!'
+                msg: 'Hello world!',
+                live: null,
+                listLive: []
             }
         },
         created() {
@@ -375,6 +201,10 @@
              *********************** Initialize data when this component is used. **************************************
              **********************************************************************************************************/
             console.log('Init created component and call to function get data from api server.');
+            // Take id of living.
+            const liveId = new URLSearchParams(window.location.search);
+            const encodeId = liveId.get('id');
+            this.liveDetail(atob(encodeId));
         },
         mounted() {
             /***********************************************************************************************************
@@ -417,6 +247,16 @@
                 return false;
             },
 
+            shortLiveTitle(title) {
+                if (!title) return '';
+
+                const words = title.trim().split(/\s+/);
+
+                return words.length > 4
+                    ? words.slice(0, 4).join(' ') + '...'
+                    : title;
+            },
+
             /***********************************************************************************************************
              ******* Async and await functions for manipulating server-side data through internal API protocols ********
              **********************************************************************************************************/
@@ -434,6 +274,23 @@
                     console.log(err);
                 }
             },
+
+            async liveDetail(liveId) {
+                try {
+                    const token = localStorage.getItem('access_token');
+                    const callAPI = await axios.get('/api/live-detail/' + liveId, {
+                        /************ Attach param for request here ***************/
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Accept': 'application/json'
+                        }
+                    });
+                    this.live = callAPI.data.data.live;
+                    this.listLive = callAPI.data.data.list_live;
+                } catch (err) {
+                    console.log(err);
+                }
+            }
         },
     }
 </script>
@@ -442,4 +299,11 @@
 /**
 * Custom local style css
 */
+.live-card-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px; /* Tạo khoảng cách giữa ảnh và avatar/name/time/live */
+}
 </style>

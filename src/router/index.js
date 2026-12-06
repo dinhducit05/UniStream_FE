@@ -27,10 +27,15 @@ const router = createRouter({
       component: IndexView,
     },
     {
-      path: '/living',
-      name: 'living',
+      path: '/detail',
+      name: 'detail',
       component: LivingView,
     },
+    {
+      path: '/google-youtube-live-callback',
+      name: 'Home',
+      component: IndexView
+  },
   ],
 })
 

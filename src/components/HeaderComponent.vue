@@ -125,8 +125,9 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <h1 class="w-full px-5 py-4 text-xl font-medium text-center text-red-500">
-                                                Vui lòng cập nhật lại token!</h1>
+                                            <h1 v-if="!google_token"
+                                                class="w-full px-5 py-4 text-xl font-medium text-center text-red-500">
+                                                Click vào <span v-on:click="callAuthGoogleLive()" class="txt-bold">đây</span> để cập nhật token</h1>
                                         </div>
                                     </div>
                                     <!-- End modal đăng kí phiên live -->
@@ -223,7 +224,8 @@
                 google_secret_key: '',
                 live_thumbnail: '',
                 live_title: '',
-                live_start_time: ''
+                live_start_time: '',
+                google_token: null
             }
         },
         created() {
@@ -337,6 +339,7 @@
                     // console.log(_myInfor);
                     this.name = _myInfor.data.data.name;
                     this.avatar = _myInfor.data.data.avatar;
+                    this.google_token = _myInfor.data.data.google_token;
                 } catch (err) {
                     localStorage.removeItem('access_token');
                     window.location.href = '/login';
@@ -400,7 +403,26 @@
                 } catch (err) {
                     console.error('Register live error:', err);
                 }
-            }
+            },
+
+            async callAuthGoogleLive() {
+                try {
+                    const token = localStorage.getItem('access_token');
+                    const callAPI = await axios.get('/api/google-live-auth-url', {
+                        /************ Attach param for request here ***************/
+                        headers: {
+                            'Authorization' : `Bearer ${token}` 
+                        },
+                    });
+                    if (callAPI.data.code == 200) {
+                        window.location.href = callAPI.data.data;
+                    } else {
+                        alert("System error!");
+                    }
+                } catch (err) {
+                    console.log(err);
+                }
+            },
         },
     }
 </script>
