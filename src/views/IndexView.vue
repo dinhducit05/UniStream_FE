@@ -7,7 +7,7 @@
             <!-- Start phiên live của tôi -->
             <div class="flex flex-col gap-2">
                 <h1 class="text-xl font-medium text-white">Phiên live của tôi</h1>
-                <div v-on:click="goToDetail(myLive.id)" class="w-full bg-[#262626] flex flex-col items-center p-6">
+                <div v-if="myLive" v-on:click="goToDetail(myLive.id)" class="w-full bg-[#262626] flex flex-col items-center p-6">
                     <div class="flex flex-col gap-4 cursor-pointer group">
                         <div class="relative overflow-hidden rounded-xl">
                             <img :src="myLive._thumbnail" :alt="myLive.title"
@@ -35,6 +35,9 @@
                         </div>
                     </div>
                 </div>
+                <div v-else class="w-full bg-[#262626] p-8 text-center text-gray-300">
+                    Bạn chưa đăng ký phiên live nào. Hãy tạo phiên live từ menu tài khoản.
+                </div>
             </div>
             <!-- End phiên live của tôi -->
 
@@ -43,7 +46,7 @@
                 <h1 class="text-xl font-medium text-white">Phiên live khác</h1>
                 <ul class="grid grid-cols-4 gap-6">
 
-                    <li v-for="live in listLive" v-on:click="goToDetail(live.id)"
+                    <li v-for="live in listLive" :key="live.id" v-on:click="goToDetail(live.id)"
                         class="flex flex-col gap-2 transition-all duration-200 cursor-pointer hover:brightness-75">
                         <img :src="live._thumbnail" :alt="live.title"
                             class="object-cover w-full aspect-video">
@@ -62,6 +65,7 @@
                         </div>
                     </li>
                 </ul>
+                <p v-if="!listLive.length" class="py-8 text-center text-gray-400">Chưa có phiên live nào để khám phá.</p>
             </div>
             <!-- End phiên live khác -->
         </div>

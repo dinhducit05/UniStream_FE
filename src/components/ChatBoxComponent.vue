@@ -7,92 +7,17 @@
         <div id="list-comment"
             class="flex flex-col h-[80%] overflow-y-scroll scrollbar-thumb-[#3e3e3e] scrollbar-track-transparent scrollbar">
             <ul class="flex flex-col gap-3">
-                <li class="flex flex-col mx-4">
+                <li v-for="comment in comments"
+                    class="flex flex-col mx-4">
                     <div class="flex flex-row content-center gap-2">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-6" alt="">
-                        <p class="text-base font-medium text-gray-200">Nguyengoc</p>
+                        <img :src="comment.avatar" class="rounded-full size-6" :alt="comment.name">
+                        <p class="text-base font-medium text-gray-200">{{ comment.name}}</p>
                     </div>
-                    <p class="ml-8 text-base text-white">hay quá ae tin tôi</p>
-                </li>
-                <li class="flex flex-col mx-4">
-                    <div class="flex flex-row content-center gap-2">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-6" alt="">
-                        <p class="text-base font-medium text-gray-200">Nguyengoc</p>
-                    </div>
-                    <p class="ml-8 text-base text-white">Combo 2 chiếc quần short kaki giá chỉ 115k,nhanh tay
-                        thì
-                        còn chậm tay là hết cả nhà ơi</p>
-                </li>
-                <li class="flex flex-col mx-4">
-                    <div class="flex flex-row content-center gap-2">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-6" alt="">
-                        <p class="text-base font-medium text-gray-200">Nguyengoc</p>
-                    </div>
-                    <p class="ml-8 text-base text-white">hay quá ae tin tôi</p>
-                </li>
-                <li class="flex flex-col mx-4">
-                    <div class="flex flex-row content-center gap-2">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-6" alt="">
-                        <p class="text-base font-medium text-gray-200">Nguyengoc</p>
-                    </div>
-                    <p class="ml-8 text-base text-white">Combo 2 chiếc quần short kaki giá chỉ 115k,nhanh tay
-                        thì
-                        còn chậm tay là hết cả nhà ơi</p>
-                </li>
-                <li class="flex flex-col mx-4">
-                    <div class="flex flex-row content-center gap-2">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-6" alt="">
-                        <p class="text-base font-medium text-gray-200">Nguyengoc</p>
-                    </div>
-                    <p class="ml-8 text-base text-white">hay quá ae tin tôi</p>
-                </li>
-                <li class="flex flex-col mx-4">
-                    <div class="flex flex-row content-center gap-2">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-6" alt="">
-                        <p class="text-base font-medium text-gray-200">Nguyengoc</p>
-                    </div>
-                    <p class="ml-8 text-base text-white">Combo 2 chiếc quần short kaki giá chỉ 115k,nhanh tay
-                        thì
-                        còn chậm tay là hết cả nhà ơi</p>
-                </li>
-                <li class="flex flex-col mx-4">
-                    <div class="flex flex-row content-center gap-2">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-6" alt="">
-                        <p class="text-base font-medium text-gray-200">Nguyengoc</p>
-                    </div>
-                    <p class="ml-8 text-base text-white">hay quá ae tin tôi</p>
-                </li>
-                <li class="flex flex-col mx-4">
-                    <div class="flex flex-row content-center gap-2">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-6" alt="">
-                        <p class="text-base font-medium text-gray-200">Nguyengoc</p>
-                    </div>
-                    <p class="ml-8 text-base text-white">Combo 2 chiếc quần short kaki giá chỉ 115k,nhanh tay
-                        thì
-                        còn chậm tay là hết cả nhà ơi</p>
-                </li>
-                <li class="flex flex-col mx-4">
-                    <div class="flex flex-row content-center gap-2">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-6" alt="">
-                        <p class="text-base font-medium text-gray-200">Nguyengoc</p>
-                    </div>
-                    <p class="ml-8 text-base text-white">hay quá ae tin tôi</p>
-                </li>
-                <li class="flex flex-col mx-4">
-                    <div class="flex flex-row content-center gap-2">
-                        <img src="/public/assets/W-02/avatar.jpg" class="rounded-full size-6" alt="">
-                        <p class="text-base font-medium text-gray-200">Nguyengoc</p>
-                    </div>
-                    <p class="ml-8 text-base text-white">Combo 2 chiếc quần short kaki giá chỉ 115k,nhanh tay
-                        thì
-                        còn chậm tay là hết cả nhà ơi</p>
+                    <p class="ml-8 text-base text-white">{{ comment.comment }}</p>
                 </li>
             </ul>
         </div>
         <div class="flex flex-col h-[10%] px-5 py-2 gap-2 border-t-2 border-t-gray-500 border-opacity-50">
-            <p class="text-white">
-                <i class="fa-solid fa-arrow-right-to-bracket"></i> FeyD153 đã tham gia
-            </p>
             <div class="flex flex-row items-center gap-3">
                 <input id="comment-box" type="text"
                     class="px-3 py-3 w-full pl-4 bg-[#444444] rounded-xl transition-all  outline outline-2 outline-transparent focus:outline-white scrollbar-none text-white placeholder:text-gray-400 resize-none"
@@ -108,7 +33,7 @@
 
 <script>
     //import Vue from 'vue'
-    //import axios from 'axios'
+    import axios from 'axios'
     // import component1 from 'component1'
     // import component2 from 'component2'
 
@@ -116,14 +41,15 @@
         /***********************************************************************************************************
          ******************************* Pass data to child component **********************************************
          **********************************************************************************************************/
-        // props: [variable1, variable2],
+        props: ["liveId"],
         // components: {component1, component2},
         data() {
             /***********************************************************************************************************
              ******************************* Initialize global variables ***********************************************
              **********************************************************************************************************/
             return {
-                msg: 'Hello world!'
+                msg: 'Hello world!',
+                comments: []
             }
         },
         created() {
@@ -131,6 +57,7 @@
              *********************** Initialize data when this component is used. **************************************
              **********************************************************************************************************/
             console.log('Init created component and call to function get data from api server.');
+            this.listComment();
         },
         mounted() {
             /***********************************************************************************************************
@@ -190,6 +117,23 @@
                     console.log(err);
                 }
             },
+
+            async listComment() {
+                try {
+                    const token = localStorage.getItem('access_token');
+                    const callAPI = await axios.get('/api/comments?live_id=' + this.liveId, {
+                        /************ Attach param for request here ***************/
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Accept': 'application/json'
+                        }
+                    });
+                    console.log(callAPI.data);
+                    this.comments = callAPI.data.data;
+                } catch (err) {
+                    console.log(err);
+                }
+            }
         },
     }
 </script>

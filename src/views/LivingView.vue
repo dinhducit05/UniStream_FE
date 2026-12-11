@@ -163,13 +163,17 @@
                 </div>
             </div>
 
-            <iframe id="stream-frame" class="h-[90%] mb-5 mx-1 rounded-sm"
-                :src="live.watch_url" :onerror></iframe>
+            <!-- O day sua lai embed_url de hien thi phien live trong he thong -->
+            <iframe v-if="live && live.embed_url" id="stream-frame" class="h-[90%] mb-5 mx-1 rounded-sm"
+                :src="live.embed_url" title="YouTube live stream" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            <div v-else class="flex h-[90%] items-center justify-center text-gray-400">
+                Đang tải luồng phát trực tiếp...
+            </div>
         </div>
         <!-- End streaming frame -->
 
         <!-- Chat box -->
-        <ChatBoxComponent/>
+        <ChatBoxComponent :liveId="liveId"/>
     </div>
     <!-- End content -->
 </template>
@@ -184,7 +188,7 @@
         /***********************************************************************************************************
          ******************************* Pass data to child component **********************************************
          **********************************************************************************************************/
-        // props: [variable1, variable2],
+        // props: ['variable1', variable2],
         components: {HeaderComponent, ChatBoxComponent},
         data() {
             /***********************************************************************************************************
@@ -193,7 +197,8 @@
             return {
                 msg: 'Hello world!',
                 live: null,
-                listLive: []
+                listLive: [],
+                liveId: 0
             }
         },
         created() {
@@ -202,9 +207,10 @@
              **********************************************************************************************************/
             console.log('Init created component and call to function get data from api server.');
             // Take id of living.
-            const liveId = new URLSearchParams(window.location.search);
-            const encodeId = liveId.get('id');
-            this.liveDetail(atob(encodeId));
+            let searchLiveId = new URLSearchParams(window.location.search);
+            let encodeId = searchLiveId.get('id');
+            this.liveId = atob(encodeId);
+            this.liveDetail(this.liveId);
         },
         mounted() {
             /***********************************************************************************************************
