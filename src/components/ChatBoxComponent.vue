@@ -20,9 +20,12 @@
         <div class="flex flex-col h-[10%] px-5 py-2 gap-2 border-t-2 border-t-gray-500 border-opacity-50">
             <div class="flex flex-row items-center gap-3">
                 <input id="comment-box" type="text"
+                    v-model="comment"
                     class="px-3 py-3 w-full pl-4 bg-[#444444] rounded-xl transition-all  outline outline-2 outline-transparent focus:outline-white scrollbar-none text-white placeholder:text-gray-400 resize-none"
                     placeholder="Hãy nói gì đó">
-                <div class="flex content-center text-xl text-white cursor-pointer size-5 hover:opacity-75">
+                <div 
+                    v-on:click="sendComment"
+                    class="flex content-center text-xl text-white cursor-pointer size-5 hover:opacity-75">
                     <i class="fa-solid fa-paper-plane"></i>
                 </div>
             </div>
@@ -43,13 +46,35 @@
          **********************************************************************************************************/
         props: ["liveId"],
         // components: {component1, component2},
+
+        /**
+         * Define global service socket
+         *
+         * Listing event from socket.io server
+         * "ServerSendCommentToClient" is the name of the channel that sends notifications to all clients installed in the server socket
+         */
+        sockets: {
+            // Send data to server
+            ClientSendCommentToServer: function (responseComment) {
+                this.comment = responseComment;
+            },
+            // Listen event from server and render data again
+            ServerSendCommentToClient: function (responseComment) {
+                console.log('server da gui comment');
+                console.log(responseComment);
+                // Push to the comment list
+                this.comments.push(responseComment);
+                this.$forceUpdate();
+            },
+        },
         data() {
             /***********************************************************************************************************
              ******************************* Initialize global variables ***********************************************
              **********************************************************************************************************/
             return {
                 msg: 'Hello world!',
-                comments: []
+                comments: [],
+                comment: ""
             }
         },
         created() {
@@ -58,6 +83,7 @@
              **********************************************************************************************************/
             console.log('Init created component and call to function get data from api server.');
             this.listComment();
+            this.joinCommentRoom();
         },
         mounted() {
             /***********************************************************************************************************
@@ -100,6 +126,50 @@
                 return false;
             },
 
+            // Leave comment room
+            leaveCommentRoom() {
+                this.$socket.emit('ClientSendCommentToServer', {
+                    id : 1,
+                    comment : "",
+                    avatar : "",
+                    name : "",
+                    created_at : "",
+                    updated_at : "", 
+                    live_id : this.liveId,
+                    type : "comment",
+                    action: "leave"
+                });
+            },
+            // Join a comment room
+            joinCommentRoom() {
+                this.$socket.emit('ClientSendCommentToServer', {
+                    id : 1,
+                    comment : "",
+                    avatar : "",
+                    name : "",
+                    created_at : "",
+                    updated_at : "", 
+                    live_id : this.liveId,
+                    type : "comment",
+                    action: "join"
+                });
+            },
+            // Send a comment room
+            sendCommentRoom(name, avatar, _comment) {
+                console.log('goi vao send coment');
+                this.$socket.emit('ClientSendCommentToServer', {
+                    id : 1,
+                    comment : _comment,
+                    avatar : avatar,
+                    name : name,
+                    created_at : "",
+                    updated_at : "", 
+                    live_id : this.liveId,
+                    type : "comment",
+                    action: "send-comment"
+                });
+            },
+
             /***********************************************************************************************************
              ******* Async and await functions for manipulating server-side data through internal API protocols ********
              **********************************************************************************************************/
@@ -133,7 +203,39 @@
                 } catch (err) {
                     console.log(err);
                 }
-            }
+            },
+
+            /**
+             * Function send comment to server.
+             */
+            async sendComment() {
+                if (this.comment == "" || this.comment.length > 255) {
+                    return null;
+                }
+                try {
+                    const token = localStorage.getItem('access_token');
+                    let commentFormData = new FormData();
+                    commentFormData.append('comment', this.comment);
+                    commentFormData.append('live_id', this.liveId);
+                    let responseComment = await axios.post('/api/comment', commentFormData, {
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Accept': 'application/json'
+                        }
+                    });
+                    // this.comments.push(responseComment.data.data);
+                    
+                    // TODO call to socket.io
+                    this.sendCommentRoom(
+                        responseComment.data.data.name, 
+                        responseComment.data.data.avatar,
+                        responseComment.data.data.comment
+                    )
+                    this.comment = ""; // Clear data input comment after commented.
+                } catch (err) {
+                    console.error('Send comment error:', err);
+                }
+            },
         },
     }
 </script>
