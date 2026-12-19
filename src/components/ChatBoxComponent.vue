@@ -17,7 +17,8 @@
                 </li>
             </ul>
         </div>
-        <div class="flex flex-col h-[10%] px-5 py-2 gap-2 border-t-2 border-t-gray-500 border-opacity-50">
+        <!-- Khoa mom neu toxic >= 3 -->
+        <div v-if="check_toxic_comment <= 3" class="flex flex-col h-[10%] px-5 py-2 gap-2 border-t-2 border-t-gray-500 border-opacity-50">
             <div class="flex flex-row items-center gap-3">
                 <input id="comment-box" type="text"
                     v-model="comment"
@@ -74,7 +75,8 @@
             return {
                 msg: 'Hello world!',
                 comments: [],
-                comment: ""
+                comment: "",
+                check_toxic_comment: 0
             }
         },
         created() {
@@ -84,6 +86,7 @@
             console.log('Init created component and call to function get data from api server.');
             this.listComment();
             this.joinCommentRoom();
+            this.checkToxicComment();
         },
         mounted() {
             /***********************************************************************************************************
@@ -200,6 +203,23 @@
                     });
                     console.log(callAPI.data);
                     this.comments = callAPI.data.data;
+                } catch (err) {
+                    console.log(err);
+                }
+            },
+
+            async checkToxicComment() {
+                try {
+                    const token = localStorage.getItem('access_token');
+                    const callAPI = await axios.get('/api/check-toxic-comment', {
+                        /************ Attach param for request here ***************/
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Accept': 'application/json'
+                        }
+                    });
+                    console.log(callAPI.data);
+                    this.check_toxic_comment = callAPI.data.data;
                 } catch (err) {
                     console.log(err);
                 }
